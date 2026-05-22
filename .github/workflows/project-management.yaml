@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   assign-author:
-    runs-on: ubuntu-latest
+    runs-on: cx-public-ubuntu-x64
     if: github.event_name == 'pull_request_target'
     steps:
       - uses: toshimaru/auto-author-assign@ebd30f10fb56e46eb0759a14951f36991426fed0
@@ -40,9 +40,9 @@ jobs:
     # If the assignee does not take action, the another action will unassign them.
     name: Comment on possible stable issues
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: cx-public-ubuntu-x64
     steps:
-      - uses: actions/stale@v8
+      - uses: actions/stale@1160a2240286f5da8ec72b1c0816ce2481aabf84 # v8.0.0
         with:
           include-only-assigned: true
           exempt-assignees: 'baruchiro'
@@ -66,7 +66,7 @@ jobs:
   send_notification:
     name: Send Discord Notification
     if: github.event_name == 'issues' && github.event.label.name == 'good first issue'
-    runs-on: ubuntu-latest
+    runs-on: cx-public-ubuntu-x64
     steps:
       - name: Notify Discord on Label
         env:
